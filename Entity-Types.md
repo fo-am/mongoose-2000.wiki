@@ -43,7 +43,7 @@ These are all the type/choices in the database. I don't have a mapping of types 
 
 ## Entity Hierarchy
 
-There are connections between some of the entities, via the ```parent``` attribute. This groups observations by session. This could also probably be calculated/verified using the recording times.
+There are connections between some of the entities (so some of them are "owned" by their parents). This is used to group mongoose by packs, and observations by a session entity. The observations could also probably be calculated/verified using the recording times.
 
 | parent | attribute name (in child) | children |
 |--------|----------------|----------|
@@ -211,7 +211,7 @@ deleted|int
 pack|varchar
 present|varchar
 pregnant|varchar
-group-comp-code|varchar
+group-comp-code|varchar 
 baby-seen|varchar
 baby-byelim|varchar
 ```

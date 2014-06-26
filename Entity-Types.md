@@ -264,3 +264,11 @@ lat|real
 lon|real
 ```
 
+## More SQL
+
+### Getting the name from a unique id
+Say we have this unique id which we don't want to be visible: `sys-0.5236879447305325:0.7373497349602974`, we can look up the name with the following:
+
+```
+select n.value from sync_entity as e join sync_value_varchar as n on n.entity_id = e.entity_id and attribute_id = 'name' where e.unique_id = 'sys-0.5236879447305325:0.7373497349602974'
+```

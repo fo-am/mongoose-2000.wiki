@@ -41,6 +41,15 @@ These are all the type/choices in the database. I don't have a mapping of types 
 |strength| none weak medium strong |
 |gender| male female unknown |
 
+## Entity Hierarchy
+
+There are connections between some of the entities, via the ```parent``` attribute. This groups observations by session. This could also probably be calculated/verified using the recording times.
+
+| parent | children |
+|--------|----------|
+| pack   | mongoose |
+| pup-focal | pup-focal-pupaggr pup-focal-nearest pup-focal-pupfind pup-focal-pupcare |
+| group-composition | weight pup-assoc mate-guard |
 
 ## The "sync" table
 

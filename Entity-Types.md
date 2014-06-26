@@ -8,7 +8,7 @@ List of attributes are associated with a particular type of entity: `select * fr
 
 ## Common attributes:
 
-It's probably overkill, but everything records who, when and where it was created, plus a deleted value (1=deleted).
+It's probably overkill, but everything records who, when and where it was created, plus a deleted value (1=deleted), so you'll find these on all the entities below.
 
 ```
 user|varchar

@@ -45,7 +45,7 @@ These are all the type/choices in the database. I don't have a mapping of types 
 
 There are connections between some of the entities, via the ```parent``` attribute. This groups observations by session. This could also probably be calculated/verified using the recording times.
 
-| parent | attribute name | children |
+| parent | attribute name (in child) | children |
 |--------|----------------|----------|
 | pack   | pack | mongoose |
 | pup-focal | parent | pup-focal-pupaggr pup-focal-nearest pup-focal-pupfind pup-focal-pupcare |

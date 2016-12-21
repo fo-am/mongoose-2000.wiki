@@ -2,6 +2,10 @@ A data syncing application using a single Raspberry Pi for syncronisation betwee
 
 The android app is on the play store here (with very out of date screenshots) : https://play.google.com/store/apps/details?id=foam.mongoose
 
+A very similar setup has been in use in India (http://fo.am/symbai/) which shares a lot of code with Mongoose 2000, and also bits of it have made their way into various projects such as http://fo.am/uav-toolkit/ and https://play.google.com/store/apps/details?id=foam.crapapppro
+
+We also have a publication pending on Mongoose 2000 with more technical details...
+
 # Usage pattern
 
 1. Head out to do an observation, e.g. group composition.

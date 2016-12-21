@@ -2,17 +2,28 @@ A data syncing application using a single raspberry pi for syncronisation betwee
 
 The android app is on the play store here (with very out of date screenshots) : https://play.google.com/store/apps/details?id=foam.mongoose
 
+# Usage pattern
+
+1. Head out to do an observation, e.g. group composition.
+2. Mongooses are individually weighed and the weights are recorded, pregnant females, etc etc.
+3. A new mongoose is born, recorded by creating a new mongoose on one of the tablets.
+4. Later that day, the Raspberry Pi is turned on (or is it on all the time?), all the tablets are set to sync mode and left for 1/2 hour or so to do their thing.
+5. The weights and other data is collected to the Raspberry Pi central database - the new mongoose is recorded centrally and sent back out to all the other tablets where it now appears the next day.
+
+At some periodic interval, the backup button is pressed on one of the tablets - this downloads the Pi database over it's wifi and saves it to it's sdcard. Switching the wifi from the Pi to an internet router, the app then adds it as an email attachement and it can be sent over gmail back to the UK.
+
 # Development notes
 
 SQLite was chosen as something rock solid and mature to base everything on. It does lots of essential boring scary stuff like ACID transaction locking - important when you're running on sdcards. The entire database also exists as a single binary file, which can be emailed off site for backup and data transfer (currently). It's very commonly used in mobile apps too.
 
 ## Redundant by design
 
-We have lots of devices in use, so we make advantage of this in order to replicate data as much as we can. Firstly, nothing is ever deleted, to delete an entity simply sets it's 'deleted' attribute to 1 which hides it from the user interface.
+We have lots of devices in use, so we make advantage of this in order to replicate data as much as we can. Firstly, nothing is ever deleted, to delete an entity simply sets it's 'deleted' attribute to 1 which hides it from the user interface. We have a secondary admin app that allows you to see and edit everything in the database, for example allowing you to un-delete entities here:
+https://play.google.com/store/apps/details?id=foam.mongoosedb
 
 Secondly each tablet has it's own mongoose database (local-mongoose.db), which is exactly the same structure as the Raspberry Pi's central one, and accessed with exactly the same code (one of the reasons for using Scheme, due to it's portability). 
 
-At any time the Raspberry Pi can be lost or destroyed, the sdcard can fail and all the data is still on the tablets. One of the tablets can be lost or dropped into a river - and all you will lose is that day's observations.
+At any time the Raspberry Pi can be lost or stood on by an elephant, the sdcard can fail and all the data is still on the tablets. One of the tablets can be lost or dropped into a river - and all you will lose is that day's observations on that tablet.
 
 There are two types of data currently - "sync": entities that need syncing, mongooses and packs - and "stream" entities that are not synced, observational data like weights and pup focals which are sent to the Raspberry Pi but not back out to the tablets. 
 

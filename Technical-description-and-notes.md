@@ -1,8 +1,22 @@
 A data syncing application using a single raspberry pi for syncronisation between many android tablets. Designed for recording behavioural observations in field sites in remote locations, off grid and off line - for example working from solar powered devices and using an ad hoc wifi connection.
 
+The android app is on the play store here (with very out of date screenshots) : https://play.google.com/store/apps/details?id=foam.mongoose
+
 # Development notes
 
-SQLite was chosen as something rock solid and mature to base everything on. It does lots of essential boring scary stuff like ACID transaction locking - important when you're running on sdcards. The entire thing exists as a single binary file, which can be emailed off site for backup and data transfer (currently).
+SQLite was chosen as something rock solid and mature to base everything on. It does lots of essential boring scary stuff like ACID transaction locking - important when you're running on sdcards. The entire database also exists as a single binary file, which can be emailed off site for backup and data transfer (currently). It's very commonly used in mobile apps too.
+
+## Redundant by design
+
+We have lots of devices in use, so we make advantage of this in order to replicate data as much as we can. Firstly, nothing is ever deleted, to delete an entity simply sets it's 'deleted' attribute to 1 which hides it from the user interface.
+
+Secondly each tablet has it's own mongoose database (local-mongoose.db), which is exactly the same structure as the Raspberry Pi's central one, and accessed with exactly the same code (one of the reasons for using Scheme, due to it's portability). 
+
+At any time the Raspberry Pi can be lost or destroyed, the sdcard can fail and all the data is still on the tablets. One of the tablets can be lost or dropped into a river - and all you will lose is that day's observations.
+
+There are two types of data currently - "sync": entities that need syncing, mongooses and packs - and "stream" entities that are not synced, observational data like weights and pup focals which are sent to the Raspberry Pi but not back out to the tablets. 
+
+This means that it is possible to lose data if the Raspberry Pi *and* a tablet are lost at the same time, as the observations on the tablet are replicated on the Pi but not the other tablets. We could consider replicating these also across all tablets, but it's quite a lot of data.
 
 ## entity-attribute-value system
 
@@ -13,7 +27,7 @@ I spent a while looking for an off the shelf system based on sqlite that would d
 Each item in the database (e.g. a mongoose, pack or pup-focal observation) is an entity, which contains a version number, a local id (the primary key) which is defined on the local database only and a unique-id which is common to all databases across the network. Entities are split into different types, and are associated with attributes which make up their contents. The attributes of the entity are stored in key-type-value attributes (ktv). Entities are
 comprised of multiple ktv attributes.
 
-##Syncing
+## Syncing
 
 When an entity is edited or added, it's flagged as dirty - along with the individual attributes which are changed.
 
@@ -25,7 +39,7 @@ In this way, data changes are merged and propagated through the system.
 
 Files can be associated with attributes, and are synced (e.g. images)
 
-# Syncing details
+## Syncing details
 
 Sending data from client to server is all about dirty flags:
 

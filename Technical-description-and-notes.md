@@ -67,7 +67,7 @@ In this way, data changes are merged and propagated through the system - it's po
 
 Files can be associated with attributes, and are synced too (e.g. images)
 
-## Syncing details
+## Gory syncing details
 
 Sending data from client to server is all about dirty flags:
 

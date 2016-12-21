@@ -1,4 +1,4 @@
-A data syncing application using a single raspberry pi for syncronisation between many android tablets. Designed for recording behavioural observations in field sites in remote locations, off grid and off line - for example working from solar powered devices and using an ad hoc wifi connection.
+A data syncing application using a single Raspberry Pi for syncronisation between many android tablets. Designed for recording behavioural observations in field sites in remote locations, off grid and off line - for example working from solar powered devices and using an ad hoc wifi connection.
 
 The android app is on the play store here (with very out of date screenshots) : https://play.google.com/store/apps/details?id=foam.mongoose
 
@@ -8,9 +8,11 @@ The android app is on the play store here (with very out of date screenshots) : 
 2. Mongooses are individually weighed and the weights are recorded, pregnant females, etc etc.
 3. A new mongoose is born, recorded by creating a new mongoose on one of the tablets.
 4. Later that day, the Raspberry Pi is turned on (or is it on all the time?), all the tablets are set to sync mode and left for 1/2 hour or so to do their thing.
-5. The weights and other data is collected to the Raspberry Pi central database - the new mongoose is recorded centrally and sent back out to all the other tablets where it now appears the next day.
+5. The weights and other data is sent to the Raspberry Pi - the new mongoose is recorded there and sent back out to all the other tablets where it now appears the next day.
 
 At some periodic interval, the backup button is pressed on one of the tablets - this downloads the Pi database over it's wifi and saves it to it's sdcard. Switching the wifi from the Pi to an internet router, the app then adds it as an email attachement and it can be sent over gmail back to the UK.
+
+Our stopgap measure for converting this into the Access database form is to use a Python script: https://github.com/nebogeo/mongoose-converter to extract all the entities and convert them into multiple CSV files. This is the read by an R script and appended to the main database.
 
 # Development notes
 
@@ -21,7 +23,7 @@ SQLite was chosen as something rock solid and mature to base everything on. It d
 We have lots of devices in use, so we make advantage of this in order to replicate data as much as we can. Firstly, nothing is ever deleted, to delete an entity simply sets it's 'deleted' attribute to 1 which hides it from the user interface. We have a secondary admin app that allows you to see and edit everything in the database, for example allowing you to un-delete entities here:
 https://play.google.com/store/apps/details?id=foam.mongoosedb
 
-Secondly each tablet has it's own mongoose database (local-mongoose.db), which is exactly the same structure as the Raspberry Pi's central one, and accessed with exactly the same code (one of the reasons for using Scheme, due to it's portability). 
+Secondly each tablet has it's own mongoose database (local-mongoose.db), which is exactly the same structure as the Raspberry Pi's one, and accessed with exactly the same code (one of the reasons for using Scheme, due to it's portability). 
 
 At any time the Raspberry Pi can be lost or stood on by an elephant, the sdcard can fail and all the data is still on the tablets. One of the tablets can be lost or dropped into a river - and all you will lose is that day's observations on that tablet.
 
@@ -38,9 +40,9 @@ I spent a while looking for an off the shelf system based on sqlite that would d
 Each item in the database (e.g. a mongoose, pack or pup-focal observation) is an entity, which contains a version number, a local id (the primary key) which is defined on the local database only and a unique-id which is common to all databases across the network. Entities are split into different types, and are associated with attributes which make up their contents. The attributes of the entity are stored in key-type-value attributes (ktv). Entities are
 comprised of multiple ktv attributes.
 
-## Thoughts on replacing the centralised server database
+## Thoughts on replacing the main Access database with a server
 
-* The current separation of concerns with the central database is something we probably want to maintain - there is no reason this should have the EAV structure for example, it needs to be optimised for analysis rather than syncing or mobile use. A well used protocol (e.g. RabbitMQ) should be used. 
+* The current separation of concerns with the Access database is something we probably want to maintain - there is no reason this should have the EAV structure for example, it needs to be optimised for analysis rather than syncing or mobile use. A well used protocol (e.g. RabbitMQ) should be used. 
 
 * We could keep the Raspberry Pi but plug it into the internet (maintaining it's local wifi as now for the tablets) and have it update a server when changes occur - storing them up if the connection is non-existent or slow.
 

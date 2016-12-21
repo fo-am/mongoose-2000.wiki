@@ -12,7 +12,9 @@ The android app is on the play store here (with very out of date screenshots) : 
 
 At some periodic interval, the backup button is pressed on one of the tablets - this downloads the Pi database over it's wifi and saves it to it's sdcard. Switching the wifi from the Pi to an internet router, the app then adds it as an email attachement and it can be sent over gmail back to the UK.
 
-Our stopgap measure for converting this into the Access database form is to use a Python script: https://github.com/nebogeo/mongoose-converter to extract all the entities and convert them into multiple CSV files. This is the read by an R script and appended to the main database.
+Our stopgap measure for converting this into the Access database form is to use a Python script: 
+https://github.com/nebogeo/mongoose-converter 
+Which extracts all the entities and convert them into multiple CSV files. This data is appended to the main database.
 
 # Development notes
 

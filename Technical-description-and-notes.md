@@ -8,7 +8,7 @@ The android app is on the play store here (with very out of date screenshots) : 
 2. Mongooses are individually weighed and the weights are recorded, pregnant females, etc etc.
 3. A new mongoose is born, recorded by creating a new mongoose on one of the tablets.
 4. Later that day, the Raspberry Pi is turned on (or is it on all the time?), all the tablets are set to sync mode and left for 1/2 hour or so to do their thing.
-5. The weights and other data is sent to the Raspberry Pi - the new mongoose is recorded there and sent back out to all the other tablets where it now appears the next day.
+5. What is happening: The weights and other observation data is sent to the Raspberry Pi - the new mongoose is also send and returned back out to all the other tablets too. When all the tablets have finished uploading and no more data is being sent by the Pi the tablets all display "I'm synced with the Raspberry Pi" and play a sound.
 
 At some periodic interval, the backup button is pressed on one of the tablets - this downloads the Pi database over it's wifi and saves it to it's sdcard. Switching the wifi from the Pi to an internet router, the app then adds it as an email attachement and it can be sent over gmail back to the UK.
 
@@ -49,7 +49,7 @@ A note on unique ids: they are of the form "user name"-"unix timestamp seconds":
 
 * We could keep the Raspberry Pi but plug it into the internet (maintaining it's local wifi as now for the tablets) and have it update a server when changes occur - storing them up if the connection is non-existent or slow.
 
-* We could get rid of the Raspberry Pi entirely, and use the server to do the syncing - or move the tablets onto a p2p syncing system (e.g. perhaps over bluetooth, maybe a blockchain??) and have them send the data directly as it changes. 
+* We could get rid of the Raspberry Pi entirely, and use the server to do the syncing - or move the tablets onto a p2p syncing system (e.g. perhaps over bluetooth, maybe a blockchain, git??) and have them send the data directly as it changes. 
 
 ## Syncing system
 
@@ -57,11 +57,11 @@ When an entity is edited or added, it's flagged as dirty - along with the indivi
 
 The entity dirty flag is used to determine which entities need to be sent to the server when syncing, and the attribute's dirty flags indicate which individual items need sending.
 
-The server increments the entity version number on reciept of a changed values, which is used to determine which entities are needed updating on other clients.
+The server increments the entity version number on receipt of a changed values, which is used to determine which entities are needed updating on other clients.
 
-In this way, data changes are merged and propagated through the system.
+In this way, data changes are merged and propagated through the system - it's possible for two people to change different values in the same mongoose at the same time, this will be merged correctly. If the same value is changed by two people, the last one to sync will have priority.
 
-Files can be associated with attributes, and are synced (e.g. images)
+Files can be associated with attributes, and are synced too (e.g. images)
 
 ## Syncing details
 

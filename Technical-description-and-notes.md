@@ -14,34 +14,34 @@ We also have a publication pending on Mongoose 2000 with more technical details.
 4. Later that day, the Raspberry Pi is turned on (or is it on all the time?), all the tablets are set to sync mode and left for 1/2 hour or so to do their thing.
 5. What is happening: The weights and other observation data is sent to the Raspberry Pi - the new mongoose is also send and returned back out to all the other tablets too. When all the tablets have finished uploading and no more data is being sent by the Pi the tablets all display "I'm synced with the Raspberry Pi" and play a sound.
 
-At some periodic interval, the backup button is pressed on one of the tablets - this downloads the Pi database over it's wifi and saves it to it's sdcard. Switching the wifi from the Pi to an internet router, the app then adds it as an email attachement and it can be sent over gmail back to the UK.
+At some periodic interval, the backup button is pressed on one of the tablets - this downloads the Pi database over it's wifi and saves it to the tablet. Switching the wifi from the Pi to a normal internet router, the app can then add it as an email attachment and it can be sent over gmail back to the UK.
 
 Our stopgap measure for converting this into the Access database form is to use a Python script: 
 https://github.com/nebogeo/mongoose-converter 
-Which extracts all the entities and convert them into multiple CSV files. This data is appended to the main database.
+Which extracts all the entities in the Pi database, and converts them into multiple CSV files. This data is appended to the main database.
 
 # Development notes
 
-SQLite was chosen as something rock solid and mature to base everything on. It does lots of essential boring scary stuff like ACID transaction locking - important when you're running on sdcards. The entire database also exists as a single binary file, which can be emailed off site for backup and data transfer (currently). It's very commonly used in mobile apps too.
+SQLite was chosen as something rock solid and mature to base everything on. It does lots of essential boring scary stuff like ACID transaction locking - important when you're running on flakey sdcards. The entire database also exists as a single binary file, which can be emailed off site for backup and data transfer (currently). It's very commonly used in mobile apps, although usually not quite to this extent.
 
 ## Redundant by design
 
-We have lots of devices in use, so we make advantage of this in order to replicate data as much as we can. Firstly, nothing is ever deleted, to delete an entity simply sets it's 'deleted' attribute to 1 which hides it from the user interface. We have a secondary admin app that allows you to see and edit everything in the database, for example allowing you to un-delete entities here:
+We have lots of devices in use, so we make advantage of this in order to replicate data as much as we can. Firstly, nothing is ever deleted (to delete an entity simply sets it's 'deleted' attribute to 1 which hides it from the user interface). We have a secondary admin app that allows you to see and edit everything in the database, for example allowing you to un-delete entities to get them back:
 https://play.google.com/store/apps/details?id=foam.mongoosedb
 
 Secondly each tablet has it's own mongoose database (local-mongoose.db), which is exactly the same structure as the Raspberry Pi's one, and accessed with exactly the same code (one of the reasons for using Scheme, due to it's portability). 
 
-At any time the Raspberry Pi can be lost or stood on by an elephant, the sdcard can fail and all the data is still on the tablets. One of the tablets can be lost or dropped into a river - and all you will lose is that day's observations on that tablet.
+At any time the Raspberry Pi can be lost or stood on by an elephant, the sdcard can fail and all the data is still safe on the tablets. Alternatively one of the tablets can be lost or dropped into a river - and all you will lose is that day's observations on that tablet.
 
-There are two types of data currently - "sync": entities that need syncing, mongooses and packs - and "stream" entities that are not synced, observational data like weights and pup focals which are sent to the Raspberry Pi but not back out to the tablets. 
+There are two types of data currently - "sync": entities that need syncing, mongooses and packs - and "stream" entities that are not synced, which are observational data like weights and pup focals which are sent one way to the Raspberry Pi but not back out to the tablets. 
 
-This means that it is possible to lose data if the Raspberry Pi *and* a tablet are lost at the same time, as the observations on the tablet are replicated on the Pi but not the other tablets. We could consider replicating these also across all tablets, but it's quite a lot of data.
+This means that it is theoretically possible to lose data if the Raspberry Pi *and* a tablet are lost at the same time, as the observations on that tablet are replicated on the Pi but not the other tablets. We could consider replicating these also across all tablets, but it's quite a lot of data.
 
 ## entity-attribute-value system (EAV)
 
 When doing an android application update we need to be able to add new types to the database ('columns' and 'tables') dynamically, and the Raspberry Pi - which can't be remotely updated, needs to adapt automatically to these changes. We also need to be able to support syncing across multiple devices. 
 
-I spent a while looking for an off the shelf system based on Sqlite that would do all this, but no dice. For this reason I used an EAV system to add a level of indirection to the SQL tables, and the syncing system works on top of this.
+I spent a while looking for an off the shelf system based on SQLite that would do all this, but no dice. So I used an EAV setup to add a level of indirection to the SQL tables so we can dynamically create new entities and add attribute fields, and the syncing system works on top of this.
 
 Each item in the database (e.g. a mongoose, pack or pup-focal observation) is an entity, which contains a version number, a local id (the primary key) which has meaning on the local database only, and a unique-id string which is common to all databases across the network. Entities are split into different types, and are associated with attributes which make up their contents. The attributes of the entity are stored in key-type-value attributes (ktv). Entities are comprised of multiple ktv attributes.
 

@@ -1,0 +1,47 @@
+A data syncing application using a single raspberry pi for syncronisation between many android tablets. Designed for recording behavioural observations in field sites in remote locations, off grid and off line - for example working from solar powered devices and using an ad hoc wifi connection.
+
+# Development notes
+
+SQLite was chosen as something rock solid and mature to base everything on. It does lots of essential boring scary stuff like ACID transaction locking - important when you're running on sdcards. The entire thing exists as a single binary file, which can be emailed off site for backup and data transfer (currently).
+
+## entity-attribute-value system
+
+When doing an android application update we need to be able to add new types to the database ('columns' and 'tables') dynamically, and the Raspberry Pi - which can't be remotely updated needs to adapt automatically to these changes. We also need to be able to support syncing across multiple devices. 
+
+I spent a while looking for an off the shelf system based on sqlite that would do this, but no dice. For this reason I picked an entity-attribute-value system to add a level of indirection to the SQL tables.
+
+Each item in the database (e.g. a mongoose, pack or pup-focal observation) is an entity, which contains a version number, a local id (the primary key) which is defined on the local database only and a unique-id which is common to all databases across the network. Entities are split into different types, and are associated with attributes which make up their contents. The attributes of the entity are stored in key-type-value attributes (ktv). Entities are
+comprised of multiple ktv attributes.
+
+##Syncing
+
+When an entity is edited or added, it's flagged as dirty - along with the individual attributes which are changed.
+
+The entity dirty flag is used to determine which entities need to be sent to the server when syncing, and the attribute's dirty flags indicate which individual items need sending.
+
+The server increments the entity version number on reciept of a changed values, which is used to determine which entities are needed updating on other clients.
+
+In this way, data changes are merged and propagated through the system.
+
+Files can be associated with attributes, and are synced (e.g. images)
+
+# Syncing details
+
+Sending data from client to server is all about dirty flags:
+
+| Android (client)              |   Raspberry Pi (server)      |
+|-------------------------------|------------------------------|
+| Data edited or created - cause entities and attributes to be flagged as 'dirty' |      |
+| For each dirty entity, send all dirty attributes | Return message to confirm reciept |
+| Clean dirty flags on returned message | |
+|                               | Overwrite all dirty attributes, increment version number |
+
+Receiving changes from the server to the client is all about version numbers:
+
+| Android (client)              |   Raspberry Pi (server)      |
+|-------------------------------|------------------------------|
+| Request all entity version numbers | Send versions...      |
+| Check each local entity, request updates | Send complete entity, with all attributes |
+| Overwrite/add new entities    |  |
+
+

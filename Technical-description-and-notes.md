@@ -38,7 +38,15 @@ I spent a while looking for an off the shelf system based on sqlite that would d
 Each item in the database (e.g. a mongoose, pack or pup-focal observation) is an entity, which contains a version number, a local id (the primary key) which is defined on the local database only and a unique-id which is common to all databases across the network. Entities are split into different types, and are associated with attributes which make up their contents. The attributes of the entity are stored in key-type-value attributes (ktv). Entities are
 comprised of multiple ktv attributes.
 
-## Syncing
+## Thoughts on replacing the centralised server database
+
+* The current separation of concerns with the central database is something we probably want to maintain - there is no reason this should have the EAV structure for example, it needs to be optimised for analysis rather than syncing or mobile use. A well used protocol (e.g. RabbitMQ) should be used. 
+
+* We could keep the Raspberry Pi but plug it into the internet (maintaining it's local wifi as now for the tablets) and have it update a server when changes occur - storing them up if the connection is non-existent or slow.
+
+* We could get rid of the Raspberry Pi entirely, and use the server to do the syncing - or move the tablets onto a p2p syncing system (e.g. perhaps over bluetooth, maybe a blockchain??) and have them send the data directly as it changes. 
+
+## Syncing system
 
 When an entity is edited or added, it's flagged as dirty - along with the individual attributes which are changed.
 

@@ -2,9 +2,9 @@
 
 Viewing all entities: `select * from sync_entity`
 
-Viewing list of all types of entities present: `select distinct entity_type from sync_entity`
+List all types of entities present: `select distinct entity_type from sync_entity`
 
-List of attributes are associated with a particular type of entity: `select * from sync_attribute where entity_type='mongoose'`
+List the attributes associated with a particular type of entity: `select * from sync_attribute where entity_type='mongoose'`
 
 ## Common attributes:
 

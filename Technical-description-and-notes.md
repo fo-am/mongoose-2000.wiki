@@ -31,14 +31,16 @@ There are two types of data currently - "sync": entities that need syncing, mong
 
 This means that it is possible to lose data if the Raspberry Pi *and* a tablet are lost at the same time, as the observations on the tablet are replicated on the Pi but not the other tablets. We could consider replicating these also across all tablets, but it's quite a lot of data.
 
-## entity-attribute-value system
+## entity-attribute-value system (EAV)
 
-When doing an android application update we need to be able to add new types to the database ('columns' and 'tables') dynamically, and the Raspberry Pi - which can't be remotely updated needs to adapt automatically to these changes. We also need to be able to support syncing across multiple devices. 
+When doing an android application update we need to be able to add new types to the database ('columns' and 'tables') dynamically, and the Raspberry Pi - which can't be remotely updated, needs to adapt automatically to these changes. We also need to be able to support syncing across multiple devices. 
 
-I spent a while looking for an off the shelf system based on sqlite that would do this, but no dice. For this reason I picked an entity-attribute-value system to add a level of indirection to the SQL tables.
+I spent a while looking for an off the shelf system based on Sqlite that would do all this, but no dice. For this reason I used an EAV system to add a level of indirection to the SQL tables and built a syncing system on top of it.
 
-Each item in the database (e.g. a mongoose, pack or pup-focal observation) is an entity, which contains a version number, a local id (the primary key) which is defined on the local database only and a unique-id which is common to all databases across the network. Entities are split into different types, and are associated with attributes which make up their contents. The attributes of the entity are stored in key-type-value attributes (ktv). Entities are
+Each item in the database (e.g. a mongoose, pack or pup-focal observation) is an entity, which contains a version number, a local id (the primary key) which is defined on the local database only, and a unique-id which is common to all databases across the network. Entities are split into different types, and are associated with attributes which make up their contents. The attributes of the entity are stored in key-type-value attributes (ktv). Entities are
 comprised of multiple ktv attributes.
+
+A note on unique ids: they are of the form <user name>-<unix timestamp seconds>:<unix timestamp milliseconds>, e.g. "Mwesige Kenneth Araali-1452703122:896950" which gives us a decent system wide hashing, and means everything else can be modified about an entity and it maintains it's identity. These unique IDs are not generally user displayed.
 
 ## Thoughts on replacing the main Access database with a server
 

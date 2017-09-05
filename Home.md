@@ -1,4 +1,4 @@
-##Problems syncing?
+## Problems syncing?
 
 If the tablet can't connect or seems to be stuck for ages repeating the same messages, these are thing things to try in order:
 

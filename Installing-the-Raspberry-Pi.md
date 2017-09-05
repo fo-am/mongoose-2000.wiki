@@ -6,13 +6,13 @@ Following most of this:
 
 https://frillip.com/using-your-raspberry-pi-3-as-a-wifi-access-point-with-hostapd/
 
-We use hostapd and dnsmasq. Switching 172.24.1.1 for 192.168.2.1 (what the mongoose app and server expect) and changing ip ranges etc to match.
+We use hostapd and dnsmasq. Switching 172.24.1.1 for 192.168.2.1 (what the mongoose app and server expect) and changing ip ranges etc to match. Name the ssid "mongoose-web" with no password.
 
 No need to do "Set up IPv4 forwarding"
 
 Todo - put config files in repo
 
-Check once this is done that "mongoose-web" exists and you can connect to it externally.
+Check once this is done check that "mongoose-web" exists and you can connect to it externally.
 
 ## Setting up the mongoose web server
 

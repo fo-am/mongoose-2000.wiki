@@ -1,4 +1,4 @@
-[Following instructions here](https://www.tunnelsup.com/raspberry-pi-phoning-home-using-a-reverse-remote-ssh-tunnel/) there is an ssh tunnel on beryllium that allows access to the Raspberry Pi in Uganda
+[Following instructions here](https://www.tunnelsup.com/raspberry-pi-phoning-home-using-a-reverse-remote-ssh-tunnel/) there is an ssh tunnel on beryllium that allows access to the Raspberry Pi in Uganda. Beryllium has a user called mongoose with very limited permissions that the Pi logs in using to set up the ssh tunnel. This allows you to log in as the pi user with the normal password.
 
 From be.fo.am terminal:
 

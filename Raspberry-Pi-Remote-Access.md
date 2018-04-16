@@ -1,4 +1,4 @@
-[Following instructions here](https://www.tunnelsup.com/raspberry-pi-phoning-home-using-a-reverse-remote-ssh-tunnel/) there is an ssh tunnel on beryllium that allows access to the Raspberry Pi
+[Following instructions here](https://www.tunnelsup.com/raspberry-pi-phoning-home-using-a-reverse-remote-ssh-tunnel/) there is an ssh tunnel on beryllium that allows access to the Raspberry Pi in Uganda
 
 From be.fo.am terminal:
 
